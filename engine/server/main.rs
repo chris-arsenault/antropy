@@ -57,6 +57,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         set_header::SetResponseHeaderLayer,
     };
     let read = |key: &str, default: &str| std::env::var(key).unwrap_or(default.into());
+    match read("BIOTROPY_DISABLED", "").as_str() {
+        "" | "false" | "0" => {}
+        "true" | "1" => return idle(&read("BIOTROPY_BIND", "0.0.0.0:8095")).await,
+        _ => return Err("BIOTROPY_DISABLED must be true, 1, false, 0 or empty".into()),
+    }
     let threads: usize = read("BIOTROPY_THREADS", "32").parse()?;
     if !(1..=32).contains(&threads) {
         return Err("BIOTROPY_THREADS must be 1..32".into());
@@ -133,6 +138,35 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         "Biotropy listening on {address}; {threads} compute threads; public routing is external configuration"
     );
     axum::serve(listener, app).await?;
+    Ok(())
+}
+
+/// `BIOTROPY_DISABLED=true` holds the container without creating, restoring, stepping or
+/// saving a world; stored checkpoints stay untouched. Only `/health` answers, reporting
+/// `{"status":"disabled"}` so the container healthcheck passes. SIGTERM exits immediately.
+#[cfg(not(target_arch = "wasm32"))]
+async fn idle(address: &str) -> Result<(), Box<dyn std::error::Error>> {
+    let app = axum::Router::new().route(
+        "/health",
+        axum::routing::get(|| async { axum::Json(serde_json::json!({"status":"disabled"})) }),
+    );
+    let listener = tokio::net::TcpListener::bind(address).await?;
+    eprintln!("Biotropy disabled: no world loaded; serving only /health on {address}");
+    let stop = async {
+        use tokio::signal::unix::{SignalKind, signal};
+        match signal(SignalKind::terminate()) {
+            Ok(mut terminate) => tokio::select! {
+                _ = terminate.recv() => {}
+                _ = tokio::signal::ctrl_c() => {}
+            },
+            Err(_) => {
+                let _ = tokio::signal::ctrl_c().await;
+            }
+        }
+    };
+    axum::serve(listener, app)
+        .with_graceful_shutdown(stop)
+        .await?;
     Ok(())
 }
 

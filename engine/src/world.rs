@@ -248,6 +248,16 @@ impl World {
     pub fn step(&mut self) {
         self.advance(None);
     }
+    /// Local native experiment only. Excludes inward requests, including passive
+    /// and contact intake, without deleting inventory or changing source chemistry.
+    /// The caller supplies descendant membership before each step. Not persisted.
+    pub fn diagnostic_exclude_imports(
+        &mut self,
+        ids: std::collections::BTreeSet<u64>,
+        species: [bool; 256],
+    ) {
+        self.exchange.exclude_imports(ids, species);
+    }
     pub fn execution_work(&self) -> serde_json::Value {
         let mut expiry = [0_u64; 6];
         for cell in &self.cells {

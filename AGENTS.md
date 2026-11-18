@@ -3,6 +3,17 @@
 Antropy is a browser-based 2D artificial-life simulation built as a Vite, React, TypeScript, and
 worker WebGL2 SPA with a Rust/WASM physical kernel and deployed on the Ahara platform.
 
+## Project status: on hold
+
+The user put the project on hold on November 18, 2026. No plan is open, and there is no active
+work order. The runtime is physical v59 with ordinary startup unchanged, and every committed
+version has deployed through CI. The native server world went extinct November 7. `compose.yaml`
+sets `BIOTROPY_DISABLED=true`, so the container idles with no world loaded and serves only
+`/health`; leave it set unless the user asks to run the server. Do not start campaigns, restart the server world or resume old plans
+without a new request. To resume, read the [ranked research directions](docs/backlog.md#backlog-future-research),
+the [hold decision](docs/design/decisions-and-evidence.md#project-hold--november-18) and the
+[experiment index](docs/experiment-index.md). The rules below still govern any resumed work.
+
 ## Primary performance rule: structural replacement before acceleration
 
 The user has repeatedly rejected accelerating the existing implementation while postponing
@@ -232,8 +243,8 @@ spills and no additional work is credited. See [mortality findings](docs/mortali
 SourceLifetime is1200 model seconds, preserving full finite batches and their reservoir-derived
 priming while lowering the release ceiling. A rate change also changes batch and startup amounts
 through `rate*duration`; check the ordinary production founders rather than relying only on a
-handcrafted feeding fixture. The live server is v50; its first world starved at tick12,412.
-October2 operating tuning applies full batches to a restarted ordinary seed27 world, with
+handcrafted feeding fixture. The first v50 server world starved at tick12,412.
+October2 operating tuning applied full batches to a restarted ordinary seed27 world, with
 turnover measured through source renewals. The user's tuning request authorizes restarts.
 See the [startup correction](docs/mortality-startup-correction.md) and
 [strategic delivery evidence](docs/utterances-and-strategy-results.md).
@@ -254,8 +265,7 @@ preserves the negative new-fuel fixture. The [ecology iteration](docs/rugged-eco
 records inherited reproductive function and changed neighbor movement/survival in preserved
 ordinary neighborhoods through renewal and replacement. Permanent roles and sustained
 complementary cross-feeding remain unestablished. The [ecology plan](docs/plans/RUGGED-ECOLOGY-PLAN.md)
-owns the simulation-level judgment criteria. These findings preceded publication; the
-October3 pre-publication live server remained v50.
+owns the simulation-level judgment criteria. These findings preceded v52's publication.
 
 Shared one-range material attraction, local repulsion, nonlinear crowding, ordinary fractional
 washout, evolving source renewal and multiscale public transformations are implemented.

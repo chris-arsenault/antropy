@@ -1,5 +1,9 @@
 # Sustaining chemical economy repair
 
+**Closed November 18, 2026 (project hold):** the selected 32/168 world went extinct on
+November 7 at tick 2,307,159; see the [server review](../server-32-168-world-review.md).
+Statements below that the world is running describe November 3.
+
 **Status:** Implementation and authorized deployment completed November 3, 2026. Physical v59
 is published as `238db80`; the selected 32/168 world is running with the repair enabled and a
 durable v59 save. Ordinary evolved secondary feeding was not observed in the bounded comparison.

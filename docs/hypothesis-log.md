@@ -1,6 +1,6 @@
 # Evolution and ecology hypothesis log
 
-**Status:** Current reference — open hypotheses with dated dispositions; H1's mutation law is implemented, H4 is partly implemented by v33 cellular exchange, and H2/H3 remain questions.
+**Status:** Current reference, frozen November 18, 2026 when the project went on hold. Open hypotheses with dated dispositions: H1's mutation law is implemented, H4 is partly implemented by v33 cellular exchange, H5–H7 have corrections installed, and H2, H3, H8 and H9 remain open questions.
 
 Open hypotheses raised while observing the simulation. Entries preserve the question and its
 evidence; they are not accepted explanations, implementation specifications or automatic experiment
@@ -27,6 +27,133 @@ retains funded reproduction, without demonstrating an evolved secondary economy.
 prices and supply remain unchanged. The [decision record](design/decisions-and-evidence.md#binding-strength-and-secondary-food--november-3)
 owns the conditions, negative findings and limits. This finding does not settle H2 or establish
 that all viable consumer combinations are accessible or selectively advantageous.
+
+## H8 — The limiting material/work account determines selection on secondary use
+
+**Raised:** November 3, 2026, while testing H7 through ordinary inherited proposals.
+**Status:** local access, growth-budget and intake controls implemented; short comparisons
+support context-dependent benefits and costs. The continuing 32/168 world went extinct on
+November 7 at tick 2,307,159, before anyone tested the longer prediction. Its last cells
+consumed a nonstarting identity, 96, by cycling it under light (H9). That is not establishment
+of a secondary diet. The prediction remains untested and the project is on hold.
+
+The installed growth law is `q=min(q_size, q_rate, q_free, max(E-R,0)/growthEnergy)`.
+Here `R` is the ordinary age-, body- and action-dependent interval reserve. Additional energy
+has zero immediate marginal growth value when another bound stays smaller. Conversely, food
+can increase growth by supplying material without yielding conversion work. Secondary use
+therefore needs a context-dependent payoff, not merely an energetically favorable reaction.
+Stored energy can still become useful during later deprivation; immediate flat growth is not
+proof of no lifetime advantage.
+
+Eight actual living cells at the retained v59 tick 220,464 anchor supply 8,192 hypothetical
+daughter proposals through ordinary inheritance, assimilation and repertoire mutation. Exactly
+the same daughter DNA is priced under both binding laws. The repaired law gives 181 proposals
+improving modeled secondary net work and total surplus versus 158 under the coupled law;
+49 are repaired-only and 26 coupled-only. These are full-effort incoming-mixture screens,
+conditional on eight sampled cells, not measured beneficial-mutant or establishment rates.
+The binding repair has a measurable effect on the opportunity distribution without predicting
+an evolved feeding population on its own.
+
+Two selected intermediates increase actual nonstarting processing in 80-model-second full-world
+counterfactuals, but neither exceeds its parental control in biomass or divisions. Removing
+only their nonstarting reactions produces different consequences: the first mostly loses
+overflow heat, while the second retains less usable energy. A zero-tick quote of the next
+ordinary growth bounds marks 6,906 of 7,650 cells material-bound and 468 work-bound. This is a
+retained-state opportunity measurement, not a temporal classification of the population.
+The [registered study](plans/SECONDARY-ACCESS-STUDY.md) preserves controls, costs, limits and
+the material-access correction; it does not judge multi-day evolution by this early outcome.
+
+Direct intake controls reveal a distinction the energy screen missed. Blocking external
+nonstarting intake reduces the first candidate's biomass gain from about 0.162 to 0.093.
+Its parental control falls from about 0.166 to 0.098 under the same restriction. Thus useful
+secondary material was already supporting growth; the sampled mutation barely changes that
+dietary growth benefit. Low conversion-work share did not establish negligible nutritional
+use. This identifies a local benefit of external inputs, not their producer or population-wide
+prevalence.
+
+The second parental lineage likewise gains about 0.608 biomass with ordinary intake versus
+0.222 with external nonstarting intake blocked; divisions fall from three to one. Its selected
+mutant gains about 0.553 versus 0.251. The mutation's dietary growth interaction is negative
+in this comparison, not evidence of improved secondary feeding. Existing parental nutrition
+and adoption of a new inherited process are separate claims. The experiment does not identify
+how much of the nonstarting input was cell waste or cell-caused reservoir transformation.
+
+The material-ranked proposal has no modeled secondary work capture. Its parental and candidate
+lineages disappear at 53.6 and 49 model seconds, respectively; blocking secondary intake leaves
+two candidate descendants alive at 80 seconds. Secondary material can accelerate growth while
+failing to support continued replacement in that particular context. Initial growth, greater
+intake and a positive full-effort estimate are therefore insufficient predictors. The specific
+roles of controller expression, retention, inhibition and later energetic demand remain
+competing explanations, not reasons to label every nonstarting input harmful. Unequal ending
+times are retained, not used to compare cumulative intake as a rate.
+
+The evolutionary waiting model is `Lambda=integral(B*q*p_est*dt)`, with a rare-event
+approximation `P(no establishment)=exp(-Lambda)`. The screen measures neither `q` for truly
+beneficial mutations nor `p_est`. Equal-assets adult substitutions do not measure natural
+newborn establishment, and candidate selection is not random replication. Use accumulated
+birth opportunities and conditional predictions; do not convert these screens into a promised
+calendar deadline or interpret early absence as a rejection of H7.
+
+For scale only, assume the sampled screen rate 181/8,192 applies to future births and let
+`theta` be the unmeasured probability that a screen-positive proposal is both beneficial and
+establishes. After 100,000 births, `1-exp(-N*q_screen*theta)` is about 19.8% at theta 1e-4,
+but 0.22% at theta 1e-6. These are sensitivity calculations, not measured probabilities; both the
+birth-parent distribution and ecological conditions can change. Neither the two selected
+mutants nor the short controls estimate theta. Days without establishment cannot adjudicate
+this mechanism without that missing link.
+
+**Prediction for the continuing world:** energy-processing variants should gain most where
+work constrains survival/growth; material-access variants should gain where usable material
+constrains replacement. If extra secondary capture repeatedly appears without either benefit,
+chemical novelty can increase while secondary-food dependence stays weak. Test actual external
+intake and descendant replacement, including the different consequences of reserves and growth.
+No new growth law, reward, multiplier or directed mutation is selected by this hypothesis.
+
+## H9 — Food chemistry and feeding machinery evolve under separate, unaligned processes
+
+**Raised:** November 8, 2026, when the user asked why food and feeding would evolve separately
+after the 32/168 world's extinction. **Status:** open. It is a mechanism analysis of retained
+state and code, without a causal test. The project went on hold November 18.
+
+Context: the [server world review](server-32-168-world-review.md) records the run. Population
+peaked at 17,010 cells on November 5, and the last cell died November 7 at tick 2,307,159. The
+external supply never ran short. Over the same period, reservoir boundary profiles lost seeded
+identity 168 entirely.
+
+Three separations were identified, from `engine/src/sources.rs`, the genetics modules and the
+retained last-living state (local `frontend/harness/artifacts/multiday-review-20261108/`):
+
+1. **Reservoir chemistry changes without nutritional selection.** The local illuminated
+   weathering operator evolves both finite contents and the external boundary profile
+   (`sources.rs` `convert_medium`). Nothing in that update favors identities that nearby cells
+   can use. Recovery changes only finite contents. In the terminal reservoirs, substantial 96
+   stock coexisted with zero 96 in the refill profile.
+2. **The traits that feed a cell and the traits that steer its surroundings are inherited
+   separately.** Transporter keys set imports and enzyme programs set processing. A cell's
+   direct surface influence on public chemistry comes from its membrane recognition profile,
+   which mutates independently. Better uptake of 96 does not make a reservoir supply more 96.
+   In the existing four-cell diagnostic, removing the cells' surface contribution changed one
+   interval's chemical update by about 2.2%. The coupling exists but was weak there.
+3. **The evolved feeding process turns costly in dim light.** In the late cells, about 99.5%
+   of the dominant enzyme's product from 32 was 96, and about 99.5% of its product from 96 was 32.
+   The 96→32 direction raises chemical potential. Under the installed work equation, it cannot
+   yield positive usable work below illumination 0.226, even in the most favorable normalized
+   environment. A reconstruction of the solar field puts the final 23 deaths at illumination
+   0.192–0.222, against 0.83 at the last living checkpoint. Those cells had no emitter capacity,
+   and their effort on this enzyme stayed near 94%.
+
+Interpretation: cells imported substantial nonstarting material, then kept running an
+energy-consuming conversion on it in dim conditions. The same enzyme also processed their
+starting food, so silencing it would also lose useful processing. Separating the two functions
+needs different specificity, another program or effective conditional control. Activity
+reinforcement rewards realized participation, not net profit, so it can reinforce an enzyme
+whose reactions partly consume work. That contribution has not been isolated. This explains
+the terminal energy failure. It does not explain the whole decline from the November 5 peak,
+during which bodies grew and division rates fell.
+
+**Next causal test, if resumed:** hold the inherited late-world feeding strategy and food
+availability fixed, vary light, and block 96 intake or 96 conversion independently. That
+separates useful nutrition from material that triggers an unaffordable reaction.
 
 ## Disposition update — September 30
 

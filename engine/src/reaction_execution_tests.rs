@@ -19,6 +19,59 @@ fn funded(world: &crate::world::World) -> Cell {
 }
 
 #[test]
+fn substrate_lesion_preserves_other_requests_and_closed_accounts() {
+    let world = crate::initial_ecology::probe(0, true).unwrap();
+    let mut cell = funded(&world);
+    let mut operators = cell.operators.as_ref().unwrap().clone();
+    let excluded = std::array::from_fn(|s| s == 0);
+    for enzyme in &mut operators.enzymes {
+        std::sync::Arc::make_mut(enzyme)
+            .conversions
+            .disable_substrates(&excluded);
+    }
+    for (original, altered) in cell
+        .operators
+        .as_ref()
+        .unwrap()
+        .enzymes
+        .iter()
+        .zip(&operators.enzymes)
+    {
+        assert_eq!(original.engagement, altered.engagement);
+        for (a, b) in original.conversions.iter().zip(&altered.conversions) {
+            assert_eq!(a.work, b.work);
+            assert_eq!(a.binding, b.binding);
+            assert_eq!(
+                b.catalytic,
+                if excluded[a.substrate] {
+                    0.
+                } else {
+                    a.catalytic
+                }
+            );
+        }
+    }
+    cell.operators = Some(operators);
+    let before = totals(&cell, &world.chemistry);
+    let mut executor = Executor::default();
+    let work = executor.react(
+        &mut cell,
+        &world.config,
+        &world.chemistry,
+        0.8,
+        true,
+        [1.; 2],
+    );
+    assert!(work.reactions().count() > 0);
+    assert!(work.reactions().all(|(s, _, _)| s != 0));
+    let after = totals(&cell, &world.chemistry);
+    assert!((after.0 - before.0).abs() < 1e-11);
+    assert!(
+        (after.1 + cell.flows.reaction_heat - cell.flows.external_work - before.1).abs() < 1e-10
+    );
+}
+
+#[test]
 fn input_work_records_actual_positive_and_uphill_acceptance_without_changing_physics() {
     let mut world = crate::initial_ecology::probe(2, false).unwrap();
     let mut executor = Executor::default();

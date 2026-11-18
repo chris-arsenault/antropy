@@ -1,5 +1,23 @@
 # Current design and work order
 
+**On hold since November 18, 2026.** There is no active work order. The runtime is physical
+v59 with ordinary startup unchanged, and the native server world is paused after the 32/168
+world's November 7 extinction ([server review](../server-32-168-world-review.md)). A resumed
+project starts from the [ranked research directions](../backlog.md#backlog-future-research),
+the [hold decision](decisions-and-evidence.md#project-hold--november-18) and the
+[experiment index](../experiment-index.md). The dated entries below are the work order as it
+stood, newest first. They describe completed work, not pending instructions.
+
+November 3 evolutionary-access study follows the user's correction: changes with multi-day
+evolutionary consequences need explicit theory and causal predictions, not an early outcome
+verdict. The [registered study](../plans/SECONDARY-ACCESS-STUDY.md) pairs identical ordinary
+daughter genomes under both binding laws and tests focal lineages in retained neighborhoods.
+[H8](../hypothesis-log.md#h8--the-limiting-materialwork-account-determines-selection-on-secondary-use)
+connects selection to the limiting material/work account. Nonstarting inputs can support biomass
+without much conversion-work capture; external-intake controls distinguish that benefit from
+intracellular intermediates. These experiments leave the deployed world evolving. Waiting
+predictions use birth opportunities and conditional establishment, not a promised calendar date.
+
 November 3 goal correction: identify and fix what prevents cells from sustaining themselves on
 nonstarting inputs through other cells' waste or cell-modified reservoir supply. Changed reaction
 products and better extraction from starting food do not establish that outcome. The

@@ -26,25 +26,24 @@ negative results without treating one unsuccessful fixture as automatic grounds 
 
 ## Active plans
 
-The sustaining chemical economy repair is delivered; its entry below records the completed scope.
+None. The project went on hold on November 18, 2026, and every plan is closed. Sulion holds
+no open antropy plan. The [backlog](../backlog.md#backlog-future-research) owns future research
+directions. A resumed project should start a new plan from those directions, not reopen an
+execution record below.
 
-The v56 allocation change is delivered locally. Its authorized
-fresh-world publication is tracked in Sulion `6d1100c2-cbf3-4994-ab7c-589d423bf897` and the
-[allocation plan](SWARM-ALLOCATION-PLAN.md#authorized-publication).
+## Closed plans kept in place
 
-Open research questions remain with their design owners. A pending delivery outline does not
-establish a selected runtime equation or an implemented ecological consequence.
-
-## Analysis protocols
-
-| Plan | Scope | Status |
-| --- | --- | --- |
-| [Checkpoint-based design and feature analysis](CHECKPOINT-ANALYSIS-PLAN.md) | Matched checkpoint interventions, feature/direction coverage and causal returns | October14 screen/replacement work complete; October16 six-arm follow-up separates a paid uphill sink, selective recognition and material-gated division. Executions `3997a677-b068-4478-a168-5abcdc6c465f`, `ca409593-80a3-400a-bd4b-2ab8242b1251`; individual results and limits explicit. |
-
-## Local deliveries
+These October–November plans closed where they are, so their links stay valid. Each status line
+describes the plan when it completed. Later publication is recorded in the
+[changelog](../../CHANGELOG.md). Physical v50–v59 all reached the server through the normal
+pipeline, and the last world went extinct on November 7
+([server review](../server-32-168-world-review.md)).
 
 | Plan | Scope | Sulion |
 | --- | --- | --- |
+| [Secondary-food evolutionary access](SECONDARY-ACCESS-STUDY.md) | Registered November 3 study: 8,192 paired daughter proposals under both binding laws, 13 matched neighborhood arms with intake and catalytic lesions. Interpretation in H8; the longer prediction was never tested because the world went extinct | `2f066429-915e-4e4b-89bf-f010c6ca83ba`; branch `38d45f8d-4730-480e-8ec9-8697592730d3` |
+| [Checkpoint-based design and feature analysis](CHECKPOINT-ANALYSIS-PLAN.md) | Matched checkpoint interventions, feature/direction coverage and causal returns. October 14 screen and replacement work complete; the October 16 six-arm follow-up separates a paid uphill sink, selective recognition and material-gated division | `3997a677-b068-4478-a168-5abcdc6c465f`, `ca409593-80a3-400a-bd4b-2ab8242b1251` |
+| [Qualitative chemical consequences assay](CHEMICAL-CONSEQUENCE-ASSAY.md) | October 2 registration and [failed-fuel result](../chemical-consequence-results.md) | `4d81a342-683a-482f-b1c3-889e2cde65cc` |
 | [Sustaining chemical economy repair](SUSTAINING-CHEMICAL-ECONOMY-PLAN.md) | Deployed v59 as `238db80`: separates binding strength from preference, preserves finite capacity, adds input-work reductions and leaves the selected 32/168 world running. Constructed sustaining waste use passes; ordinary evolved adoption remains unestablished. | `4bc73211-ab2a-4b41-8907-aa6f68d10396` |
 | [Experience-dependent swarm allocation](SWARM-ALLOCATION-PLAN.md) | Shared paid response, physical specialization/replacement, durable live control and bounded inspection; full CI/build passed. Fresh-world publication authorized October14. | `c7bca4cb-ee6e-41e1-bd23-a5d30fcde529`; publication `6d1100c2-cbf3-4994-ab7c-589d423bf897` |
 | [Conditional specialization and local coordination](CONDITIONAL-ECOLOGY-PLAN.md) | Deployed v55 controls, local recovery and constructed existing paths. October14 corrects the claim of complete swarm mechanisms; allocation has a separate repair and habitat transitions remain open. | `0fcb0412-e105-4318-a943-08d4cb894782` |
@@ -62,6 +61,20 @@ establish a selected runtime equation or an implemented ecological consequence.
 
 Open design directions without an active plan are listed in the
 [design directions registry](../design/directions.md).
+
+### Sulion records without a plan document, October–November
+
+These closed roots record execution in Sulion only. Their findings live in the linked records.
+
+| Sulion | Work | Authored record |
+| --- | --- | --- |
+| `10e5f9bf`, `56714660`, `3a7025a0` | Alternative founder chemistry trials (17/85, 1/137, 255/164, 255/119, 32/168, offline 2/138) | [Decision record](../design/decisions-and-evidence.md#alternative-starting-chemistry--october-31); configs `config/alternative-founder-chemistry*.json` |
+| `dd823206` | Headless query-cache freshness repair, `f9f3a52` | [Sustaining plan](SUSTAINING-CHEMICAL-ECONOMY-PLAN.md) |
+| `1029236e`, `e1b13562`, `0ef8f292` | Repeated-extinction diagnosis, live mutation controls, mutation-load and reinforcement-inheritance repairs (v57) | [H5](../hypothesis-log.md#h5--physical-mutation-load-can-erase-viable-inherited-function), [H6](../hypothesis-log.md#h6--activity-assimilation-permanently-amplifies-inherited-output-bias) |
+| `168a92ed`, `1accbec6`, `2e20a7a4` | Binding-competition correction, keys-only restart, single-weight causal analysis | [Binding correction](../key-binding-correction.md), [keys-only world](../keys-only-world.md), [key consequence](../key-consequence-results.md) |
+| `80a67f96` | Native feature switches and the all-off server world | [Exploration ablation](../exploration-ablation.md) |
+| `3f18d80e`, `ace00b19` | October 4–5 two-hour full-factor live analyses; syntheses retained locally | Findings carried into [local mortality feeding](../design/local-mortality-feeding.md) and [chemical keys](../design/chemical-key-specialization.md) |
+| `315f6fe1` | November 18 hold cleanup | This index, the [backlog](../backlog.md) and the [server review](../server-32-168-world-review.md) |
 
 ## Archived plans
 

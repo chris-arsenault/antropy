@@ -115,6 +115,7 @@ impl Exchange {
         self.contact_support.resize_with(cells.len(), Vec::new);
         self.shares.resize_with(cells.len(), Vec::new);
         let passive = self.passive;
+        let exclusion = &self.diagnostic_import_exclusion;
         let request = |(i, ((((imports, exports), mask), support), shares)): RequestRow<'_>| {
             let cell = &cells[i];
             clear(imports, *mask);
@@ -125,12 +126,14 @@ impl Exchange {
                 *mask = super::passive::requests(
                     cell, c, field, chemistry, &sites[i], imports, exports,
                 );
+                exclude(cell.id, imports, *mask, exclusion);
                 return;
             }
             let active = import_support(cell, c);
             let field_local = crate::numeric::mixture_masked(field, &sites[i], active);
             let local = graph.local_masked(i, cells, c, &field_local, active);
             *mask = requests(cell, c, &local, (imports, exports), shares);
+            exclude(cell.id, imports, *mask, exclusion);
             if exposed {
                 for s in species(*mask) {
                     if imports[s] > 0. && local[s] > 0. {
@@ -173,5 +176,24 @@ impl Exchange {
         }
         self.project_requests();
         self.preparations += cells.len() as u64;
+    }
+}
+
+/// Suppress requests before shared donors/contact work are allocated. Capacity and
+/// occupancy remain as requested, so this does not redistribute excluded recognition.
+fn exclude(
+    id: u64,
+    imports: &mut [f64; 256],
+    mask: u64,
+    intervention: &Option<(std::collections::BTreeSet<u64>, Box<[bool; 256]>)>,
+) {
+    if let Some((ids, excluded)) = intervention
+        && ids.contains(&id)
+    {
+        for s in species(mask) {
+            if excluded[s] {
+                imports[s] = 0.;
+            }
+        }
     }
 }

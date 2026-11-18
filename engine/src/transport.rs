@@ -19,6 +19,8 @@ mod projection;
 
 #[derive(Clone, Debug, Default)]
 pub struct Exchange {
+    /// Native experiment intervention; ordinary worlds leave this absent.
+    diagnostic_import_exclusion: Option<(std::collections::BTreeSet<u64>, Box<[bool; 256]>)>,
     passive: bool,
     demand: Vec<f64>,
     changes: Vec<f64>,
@@ -97,6 +99,13 @@ fn import_support(cell: &Cell, c: &Config) -> u64 {
 }
 
 impl Exchange {
+    pub(crate) fn exclude_imports(
+        &mut self,
+        ids: std::collections::BTreeSet<u64>,
+        species: [bool; 256],
+    ) {
+        self.diagnostic_import_exclusion = Some((ids, Box::new(species)));
+    }
     /// Reuse the ordinary field donor solve without pump work or private contact donors.
     pub(crate) fn diffuse_prepared(
         &mut self,

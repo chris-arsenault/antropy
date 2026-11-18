@@ -27,6 +27,57 @@ pub(super) fn step(exchange: &mut Exchange, w: &mut crate::world::World) {
 }
 
 #[test]
+fn diagnostic_intake_exclusion_covers_field_contact_and_passive_without_deleting_food() {
+    for (passive, contact) in [(false, false), (false, true), (true, false)] {
+        let mut w = fixture(false);
+        let s = w.cells[0].operators.as_ref().unwrap().transporters[0][0].species;
+        let mut other = w.cells[0].clone();
+        other.id = 2;
+        w.cells.push(other);
+        if contact {
+            let mut donor = w.cells[0].clone();
+            donor.id = 3;
+            donor.x += 0.01;
+            donor.damage = 0.3;
+            donor.action.transport.fill(0.5);
+            donor.inventory.set(s, 0.01);
+            w.cells.push(donor);
+        } else {
+            w.field
+                .replace_material(&w.chemistry, |i| if i % 256 == s { 0.01 } else { 0. });
+        }
+        let before = w.held();
+        let mut exchange = Exchange::default();
+        exchange.exclude_imports([1].into(), std::array::from_fn(|i| i == s));
+        if passive {
+            let sites: Vec<_> = w
+                .cells
+                .iter()
+                .map(|c| crate::footprint::sites(c, &w.config, &w.field))
+                .collect();
+            let mut cache = crate::movement::geometry::Cache::default();
+            cache.prepare_local(&w.cells, &w.config);
+            exchange.diffuse_prepared(
+                &mut w.cells,
+                &w.config,
+                &mut w.field,
+                &w.chemistry,
+                &sites,
+                (&mut cache, &mut w.ledger, None),
+            );
+        } else {
+            step(&mut exchange, &mut w);
+        }
+        assert_eq!(w.cells[0].inventory.value(s), 0.);
+        assert!(w.cells[1].inventory.value(s) > 0.);
+        let after = w.held();
+        let paid: f64 = w.cells.iter().map(|c| c.flows.transport).sum();
+        assert!((before.0 - after.0 - w.ledger.numerical_material).abs() < 1e-10);
+        assert!((before.1 - after.1 - paid - w.ledger.numerical_energy).abs() < 1e-10);
+    }
+}
+
+#[test]
 fn repeated_exchange_keeps_material_and_payment_accounts() {
     let mut w = fixture(true);
     let mut exchange = Exchange::default();

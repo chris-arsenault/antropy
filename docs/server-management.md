@@ -22,6 +22,18 @@ The native server exposes management independently of `/stream`. Requests share 
 32-command queue and execute on the World owner between complete ticks. No viewer needs to be
 connected. WebSocket controls used by the UI remain available.
 
+<a id="disabled-server"></a>
+
+## Disabled server
+
+`BIOTROPY_DISABLED=true` (or `1`) starts the process without a world. It creates, restores,
+steps and saves nothing, opens no diagnostics on the state volume and serves only `/health`, which
+returns `{"status":"disabled"}` so the container healthcheck passes. `/stream`, `/api` and the
+static site return 404, and SIGTERM exits immediately. An empty value, `false` or `0` runs the
+server normally; any other value refuses to start. Since the November 18 hold, `compose.yaml`
+sets it to `"true"`. To run again, set it to `"false"` and push; the server then restores the
+newest compatible checkpoint, which is the empty November 7 world.
+
 ## Access
 
 Every `/api` request requires `Authorization: Bearer <operator-token>`, using the existing

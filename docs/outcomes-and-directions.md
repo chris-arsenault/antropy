@@ -103,9 +103,39 @@ V44 (outlying reservoirs, neural row budget), v45 (birth orientation, aging) and
 terrain, local seasons) have bounded mechanism checks only. The v44 record states that no
 live-world behaviour has been measured under it; no v45 or v46 long-run review exists.
 
+### v50–v57, October: repeated extinctions, then a persisting default world
+
+The first v50 server world starved at tick 12,412 ([startup correction](mortality-startup-correction.md)).
+Later worlds kept collapsing over long horizons. Two inheritance defects were found and
+corrected: excess physical mutation input (v57 defaults, [H5](hypothesis-log.md#h5--physical-mutation-load-can-erase-viable-inherited-function))
+and a reinforcement ratchet that copied use-dependent response into ordinary weights
+([H6](hypothesis-log.md#h6--activity-assimilation-permanently-amplifies-inherited-output-bias)).
+
+The v57 default-chemistry world started October 24 and was still replacing itself on
+October 31, at 41,602 cells, tick 2,974,228, and about 918–1,715 living generations
+([record](design/decisions-and-evidence.md#the-default-chemistry-v57-world-before-replacement)).
+Bodies had shifted toward transporters, and 74% of cells funded a single enzyme program. 99.5%
+of reaction traffic flipped one identity bit across six substrate pairs, mostly cycled inside
+cells. At least 73.4% of imports were outside 0/136. Reproduction was material-limited: 5,429 of
+5,439 division-size cells lacked free material. Received messages changed actuator efforts in
+83 of 255 frozen controllers, and linked cells moved between reservoir neighborhoods. The user
+replaced this world deliberately to test whether the initial chemistry dominated.
+
+### v58–v59, October 31–November 7: alternative founder chemistry
+
+Four alternative circuits were tried. 17/85, 255/164 and 255/119 failed at startup or within
+28,000 ticks. 1/137 reached about 12,800 cells and stayed on its seeded pairs
+([decision record](design/decisions-and-evidence.md#alternative-starting-chemistry--october-31)).
+The selected 32/168 world evolved inherited 32→212 and 32→177 programs. A matched offline
+comparison found their work and reproductive benefit, while new-substrate use stayed negligible.
+After the v59 binding repair, its fresh world peaked at 17,010 cells and went extinct on
+November 7 at tick 2,307,159. Its last cells consumed nonstarting 96 through a light-driven
+32⇄96 cycle that turned costly in dim light ([server review](server-32-168-world-review.md),
+[H9](hypothesis-log.md#h9--food-chemistry-and-feeding-machinery-evolve-under-separate-unaligned-processes)).
+
 The [work order](design/README.md#design-goal-and-present-evidence) summarizes the standing
 position: differentiated bodies, inherited processing and repeated die-off/recovery are observed;
-feedstock dependence and weak public exchange remain.
+feedstock dependence and weak public exchange remain. The project went on hold on November 18.
 
 ## Constructed opportunities and negative results
 
@@ -162,7 +192,13 @@ feedstock dependence and weak public exchange remain.
 - Evolved communication: pre-chemistry neutral-signal secretion stayed low. Local v49 supplies
   paid utterances; evolved conventions and sender return have not been measured.
 - A profitable shelter, lamp or public-food strategy in any probe.
-- Evolved dispersal or colonization: no observed v43 crossing founded a new colony.
+- Evolved dispersal or colonization: no observed v43 crossing founded a new colony. On October 31,
+  fourteen linked v57 cells or descendants arrived in other reservoir neighborhoods, but
+  reproduction after arrival and persistent founding were not measured.
+- A world that persists indefinitely. The longest-lived v57 world was replaced while still
+  populated, and every other long world went extinct.
+- A sustaining diet beyond the founding chemistry, waste feeding or cell-caused reservoir
+  change. Nonstarting consumption appeared in v57 and 32/168 as intracellular cycling.
 - Useful directional light navigation, beyond neural sensitivity to optical inputs.
 - Substantial conditional metabolic switching or selective enzyme scheduling.
 - Indefinite diversity or persistent coexistence of distinct strategies; the old 20- and
@@ -172,45 +208,12 @@ feedstock dependence and weak public exchange remain.
 
 ## Open directions
 
-The [design directions registry](design/directions.md) lists every direction with its status;
-the [backlog](backlog.md) holds the unimplemented work list.
-
-### Selected local delivery and deferred proposals
-
-- **Directional cell utterances** — paid byte broadcasts with coarse 16-sector listener-relative
-  bearing, no material or work delivery. Delivered locally in v49, October 1
-  ([specification](design/cell-utterances.md), [backlog](backlog.md#backlog-cell-utterances)).
-- **Strategic controller** — a slow heritable Elman RNN whose outputs become reflex-RNN inputs and
-  a learning gain; it issues no actions. Delivered locally in v49, October 1, together with
-  utterances ([specification](design/strategic-controller.md), [backlog](backlog.md#backlog-strategic-controller)).
-- **Rugged chemical interaction** — non-smooth genotype-to-chemical interaction so mutations can
-  change a cell's chemical relationships qualitatively and co-located cells can occupy distinct
-  roles. Deferred research direction, September 30; no mechanism selected
-  ([specification](design/rugged-interaction.md), [research paper](design/kauffman-landscapes-research.md)).
-
-### Unselected extensions
-
-- **Terrain dynamics** — slowly changing geography, tectonics, catastrophic topology changes and
-  live physical switches beyond static v46 terrain. Unselected September 30
-  ([backlog](backlog.md#backlog-terrain-refinement), [persistent geography](design/persistent-geography.md)).
-- **Rotational or directional climate** — never selected; needs a measured limitation of the
-  present shared fields ([backlog](backlog.md#backlog-conditional-extensions)).
-- **Bonded attachment** — persistent links with attachment, detachment, forces and costs beyond
-  v41 contact adhesion. Unselected ([decision](design/decisions-and-evidence.md#contact-adhesion-and-bonded-attachment)).
-- **Multiple-substrate reactions, evolvable mutation machinery and neural topology** — unselected
-  pending a demonstrated representation or chemistry limitation ([backlog](backlog.md#backlog-conditional-extensions)).
-- **Dormancy and additional life stages** — unselected; needs an opportunity current physiology
-  cannot express (same backlog section).
-- **Outcrossing, multi-parent ancestry and developmental reaction norms** — unselected; each lacks
-  a lifecycle or payment decision (same backlog section).
-- **Light ecology questions** — ecological payoff of shelter and emission, nocturnal endurance
-  ([backlog](backlog.md#backlog-light-ecology)).
-- **Interaction research** — evolved cooperation, direct consumption of living structure and
-  larger reaction arity; no campaign required ([backlog](backlog.md#backlog-cell-interactions)).
-- **Future performance work** — 16/32-core scaling, larger-world and persistence costs, under the
-  structural-first rule. Unselected September 30 ([backlog](backlog.md#backlog-multicore-scaling)).
-- **Runtime and observation limits** — browser termination and quota behaviour untested; the
-  measured-flow observer still needs route-key correction ([backlog](backlog.md#backlog-runtime-and-observation-limits)).
+The [backlog](backlog.md#backlog-future-research) ranks the future research directions. The
+first is enzyme control that responds to net return, followed by evidence retained through
+declines, a stationary-supply control, a heritable route for cells to change their supply,
+the life-history drift before collapse, a reduced research world, and replicated
+short-generation worlds. It also lists the conditional extensions and engineering limits. The
+[design directions registry](design/directions.md) lists every direction with its status.
 
 ### Open hypotheses
 
@@ -224,3 +227,11 @@ From the [hypothesis log](hypothesis-log.md):
   by the [#186 causal study](186-symmetry-causality.md); general reliability unresolved.
 - **H4, local cell interactions** — crowded access, paid exchange and injured-neighbour access are
   implemented in v33; whether a strategy using them repays its costs is untested.
+- **H5–H7, inheritance and access defects** — physical mutation load, the reinforcement
+  inheritance ratchet and the coupling between binding strength and preference. Each has a
+  correction installed. Their contribution to ordinary populations is partly measured.
+- **H8, limiting account and secondary use** — selection on secondary food depends on whether
+  material or work limits growth. The establishment rates it needs were never measured.
+- **H9, food and feeding evolve separately** — reservoir chemistry drifts without nutritional
+  selection, feeding and environmental influence are inherited separately, and the late cells
+  ran an enzyme that lost work in dim light. Its causal test was not run.

@@ -31,6 +31,18 @@ their return. The October 12–13 recovery observation used corrected keys and e
 with photoreception, cover, emission, vocalization and strategy disabled. Its population cannot
 answer those features' usefulness questions. Owning directions retain the remaining alternatives.
 
+## Project hold — November 18
+
+The project is on hold. No direction is active. The [backlog](../backlog.md#backlog-future-research)
+ranks the new research directions derived from the evidence, and they are not yet in the tables
+below. The v57–v59 rows record the last implemented changes.
+
+| Direction | Status | Owning document | Decision/evidence |
+| --- | --- | --- | --- |
+| Binding strength separated from chemical preference | Implemented v59, November 3, `238db80`; default-on `bindingIndependentStrength` | [Sustaining plan](../plans/SUSTAINING-CHEMICAL-ECONOMY-PLAN.md) | [Decision](decisions-and-evidence.md#binding-strength-and-secondary-food--november-3), [H7](../hypothesis-log.md#h7--preference-mutations-can-erase-binding-strength-before-secondary-use-pays) |
+| Startup founder circuit configuration | Implemented v58, October 31, `e7b1c32`; startup-only `founderCircuit` | [Server management](../server-management.md) | [Decision](decisions-and-evidence.md#alternative-starting-chemistry--october-31) |
+| Physical mutation-load default and reversible inherited activity response | Implemented October 22–24, `855ad36` and v57 `c4dc270` | [Controller](controller.md#learning-and-module-boundary) | [H5](../hypothesis-log.md#h5--physical-mutation-load-can-erase-viable-inherited-function), [H6](../hypothesis-log.md#h6--activity-assimilation-permanently-amplifies-inherited-output-bias) |
+
 ## Implemented and current
 
 V56 adds [experience-dependent allocation](swarm-intelligence-directions.md#experience-dependent-allocation-within-inherited-capacities)

@@ -2,6 +2,23 @@
 
 All notable user-visible changes are recorded here.
 
+## 2026-11-18 — Project on hold
+
+- Put the project on hold. The runtime stays at physical v59 with ordinary startup unchanged.
+  The native server world, extinct since November 7, is paused.
+- Added `BIOTROPY_DISABLED`. When true, the native server loads, steps and saves no world and
+  answers only `/health` with `{"status":"disabled"}`. The deployed `compose.yaml` sets it, so
+  restarts and redeploys leave the stored checkpoints untouched.
+- Added native diagnostic hooks for the secondary-food access study:
+  `World::diagnostic_exclude_imports` and `Conversions::disable_substrates`. Ordinary runs never
+  set them, and they are not persisted. Added the `evolutionary_access`, `key_consequence` and
+  `key_neighborhood` examples and the alternative founder chemistry configurations used by the
+  October–November trials.
+- Recorded the 32/168 extinction, the November 8 food/feeding diagnosis (H9), the October 31
+  default-chemistry world at 41,602 cells, and an [experiment index](docs/experiment-index.md).
+- Rewrote the [backlog](docs/backlog.md) around ranked future research directions and closed
+  every plan.
+
 ## 2026-11-03 — Preserve binding strength while chemical preferences evolve
 
 - Separated occupied binding capacity from chemical preference at all seventeen inherited

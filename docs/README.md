@@ -1,5 +1,9 @@
 # Documentation
 
+The project has been on hold since November 18, 2026. The [backlog](backlog.md#backlog-future-research)
+ranks the directions for a resumed project, and the [experiment index](experiment-index.md)
+maps recent experiments to their records.
+
 The [current design and work order](design/README.md) prepares a world where diverse ecosystems
 and adaptation are likely during the user's days/weeks observation. Hypotheses and small proof
 points guide settings; a pre-evolved community is not the deliverable. Every design direction,
@@ -25,6 +29,9 @@ them. See the [storage policy](evidence/README.md).
 | Observed outcomes, negative results and open research directions                 | [Outcomes and open directions](outcomes-and-directions.md)                                                                                      |
 | Mandatory review interpretation: pruning, habitat exchange and performance scope | [Ecology review guide](ecology-review-guide.md)                                                                                                 |
 | September 30 starvation investigation and renewal correction                     | [Extinction correction](extinction-correction.md)                                                                                               |
+| Project on hold since November 18: where to resume                               | [Ranked research directions](backlog.md#backlog-future-research), [hold decision](design/decisions-and-evidence.md#project-hold--november-18) |
+| October–November experiments mapped to records and local data                    | [Experiment index](experiment-index.md)                                                                                                         |
+| November 17 server review: 32/168 world extinction and supply drift              | [Server world review](server-32-168-world-review.md)                                                                                            |
 | Work order, installed runtime and design owners                                  | [Current design](design/README.md)                                                                                                              |
 | Every design direction and its status                                            | [Design directions registry](design/directions.md)                                                                                              |
 | Decisions, rejected approaches and negative evidence                             | [Decision record](design/decisions-and-evidence.md), [ADR index](adr/README.md)                                                                 |
@@ -250,12 +257,25 @@ Historical indexes remain in the archive; they are not additional work queues.
 
 ## Open questions and deferred features
 
+- [Where the project stopped](backlog.md#backlog-where-stopped)
+- [Future research directions, ranked](backlog.md#backlog-future-research)
+- [1. Enzyme control responding to net return](backlog.md#backlog-net-return-control)
+- [2. Evidence retained through population decline](backlog.md#backlog-decline-evidence)
+- [3. Stationary-supply control](backlog.md#backlog-stationary-supply)
+- [4. Heritable route to change supply](backlog.md#backlog-supply-construction)
+- [5. Life-history drift before collapse](backlog.md#backlog-life-history-drift)
+- [6. Reduced research world](backlog.md#backlog-reduced-world)
+- [7. Shorter generations and replicate worlds](backlog.md#backlog-replicate-worlds)
+- [8. Establishment of secondary diets](backlog.md#backlog-secondary-establishment)
+- [9. Dispersal and new colony founding](backlog.md#backlog-dispersal-founding)
+- [10. Usefulness of light, emission, speech and strategy](backlog.md#backlog-feature-usefulness)
+- [Existing direction owners](backlog.md#backlog-existing-owners)
 - [Future performance work](backlog.md#backlog-multicore-scaling)
-- [Terrain extensions and continuing refinement](backlog.md#backlog-terrain-refinement)
-- [Cellular organization and remaining interaction research](backlog.md#backlog-cell-interactions)
+- [Seasonal ecology and terrain refinement](backlog.md#backlog-terrain-refinement)
+- [Cellular organization and interaction research](backlog.md#backlog-cell-interactions)
 - [Light ecology: shelter, emission and conditional activity](backlog.md#backlog-light-ecology)
-- [Directional cell communication: mouths and ears](backlog.md#backlog-cell-utterances)
-- [Strategic controller: a slow learned layer above the reflex RNN](backlog.md#backlog-strategic-controller)
+- [Directional cell communication](backlog.md#backlog-cell-utterances)
+- [Strategic controller](backlog.md#backlog-strategic-controller)
 - [Vocalization and strategic controller usefulness](backlog.md#backlog-vocalization-and-strategy-usefulness)
 - [Dynamic terrain: gradual change, tectonics and local events](backlog.md#backlog-dynamic-terrain)
 - [Reservoir storage and local depletion](backlog.md#backlog-reservoir-storage)

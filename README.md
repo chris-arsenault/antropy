@@ -10,8 +10,13 @@ daughters; those that cannot pay their upkeep die and return their material to t
 The aim is a world in which a continuing evolutionary history is likely, and then to watch it
 for days or weeks. No species, strategy or community is prescribed.
 
-Watch the continuing world at [biotropy.ahara.io](https://biotropy.ahara.io). The repository is
-named `antropy`.
+**Status: on hold since November 18, 2026.** The runtime is physical v59. The last server world
+went extinct on November 7, and the native server is disabled: its container serves only
+`/health` and loads no world. The site at
+[biotropy.ahara.io](https://biotropy.ahara.io) still runs worlds in the browser. The
+[backlog](docs/backlog.md#backlog-future-research) ranks the research directions for a resumed
+project, and the [experiment index](docs/experiment-index.md) maps recent experiments to their
+records. The repository is named `antropy`.
 
 ## Core ideas
 
@@ -62,7 +67,8 @@ persistence are described in [development](docs/development.md).
 | Exact laws and parameters | [Composed runtime](docs/design/chemistry/composed-runtime.md) |
 | Governing principles | [docs/principles.md](docs/principles.md) |
 | Architecture and execution modes | [Architecture](docs/architecture.md), [execution modes](docs/execution-modes.md) |
-| Backlog and changelog | [Backlog](docs/backlog.md), [changelog](CHANGELOG.md) |
+| Backlog, future research and changelog | [Backlog](docs/backlog.md), [changelog](CHANGELOG.md) |
+| Recent experiments and their records | [Experiment index](docs/experiment-index.md) |
 | Decisions | [Decision record](docs/design/decisions-and-evidence.md), [ADRs](docs/adr/README.md) |
 
 Earlier implementations are preserved at tags `ant-colony-checkpoint-2026-09-09` (ant colony)

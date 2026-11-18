@@ -21,6 +21,9 @@ services:
     # Capture plus fast gzip of a ~160 MB checkpoint needs longer than Docker's 10 s default.
     stop_grace_period: 120s
     environment:
+      # Project on hold (November 18, 2026): the container idles with no world loaded and
+      # serves only /health. Set "false" to restore the newest checkpoint and run again.
+      BIOTROPY_DISABLED: "true"
       BIOTROPY_STATE_DIR: "/data"
       BIOTROPY_STATE_BYTES: "4294967296"
       BIOTROPY_AUTOSAVE_SECONDS: "1800"

@@ -7,6 +7,48 @@ particular evolved community. Execution records remain in the [plan archive](../
 The [design directions registry](directions.md) lists every direction with its status.
 Superseded entries stay in place with a dated note.
 
+## Project hold — November 18
+
+The user put the project on hold on November 18 because results had stopped producing
+interesting behavior. The runtime stays at physical v59 with ordinary startup unchanged. The
+native server deployment sets `BIOTROPY_DISABLED=true`: the container idles without creating,
+restoring, stepping or saving a world and answers only `/health`, so a redeploy or restart cannot
+resume a run ([server management](../server-management.md#disabled-server)). No simulation
+mechanism was added or disabled as part of the hold. The [backlog](../backlog.md#backlog-future-research) ranks the
+future research directions that the evidence below supports.
+
+### 32/168 world extinction — November 7
+
+The selected v59 32/168 world peaked at 17,010 cells on November 5 at 22:45 UTC and went
+extinct on November 7 at 02:27 UTC, at tick 2,307,159, after about 3,400 generations and
+12.96 million divisions. External supply held near 3.04 material per tick the whole time, and
+155–178 of 240 reservoirs held stock. Material supply did not fail. Over the run:
+
+- Photochemical weathering of the external boundary profile, not cell activity, removed seeded
+  identity 168 from every observed supply profile. The starting identities' share of the top
+  supply shares fell from 0.83 to 0.33.
+- Cells grew from 0.92 to 5.2 mean biomass, and divisions fell from 2.94 to 0.11 per 1,000
+  cell-ticks before the collapse.
+- The last cells cycled 32⇄96 with light-driven work. Identity 96 was about half of their
+  consumption, but the cycle went from profitable to costly in dim light ([H9](../hypothesis-log.md#h9--food-chemistry-and-feeding-machinery-evolve-under-separate-unaligned-processes)).
+
+This is the first sustained-population world with substantial nonstarting consumption. It did
+not establish a sustaining secondary diet, waste feeding or cell-caused reservoir change. The
+server continued the empty world for 10.9 days until the November 17 pause. The
+[server review](../server-32-168-world-review.md) holds the health findings, tables and limits.
+
+### Secondary-food evolutionary access — November 3
+
+The [registered study](../plans/SECONDARY-ACCESS-STUDY.md) paired 8,192 ordinary daughter
+proposals from the tick 220,464 world under both binding laws. It ran 13 matched neighborhood
+arms, including intake and catalytic lesions. The repaired law gives 181 proposals that improve
+modeled secondary surplus, against 158 under the coupled law. External nonstarting material
+already supported growth in sampled parental lineages without much conversion-work capture. The
+sampled mutations did not improve that benefit. [H8](../hypothesis-log.md#h8--the-limiting-materialwork-account-determines-selection-on-secondary-use)
+owns the interpretation. Two diagnostic engine hooks (`World::diagnostic_exclude_imports` and
+`Conversions::disable_substrates`) exist only for the native study example and are absent from
+ordinary runs.
+
 ## Binding strength and secondary food — November 3
 
 The user clarified the outcome: cells should create and exploit sustaining nonstarting inputs
@@ -87,6 +129,52 @@ queries advance from tick 116,332 to 116,851. The later 50-model-second window a
 secondary economy; the cache correction makes the negative observation current.
 
 ## Alternative starting chemistry — October 31
+
+### The default-chemistry v57 world before replacement
+
+The v57 world deployed October 24 used the default 0→128→136→8→0 chemistry with every feature
+enabled. It was still populated when the user replaced it to test alternative chemistry. This
+read-only review happened October 31, from two stored checkpoints 90 wall minutes apart, plus
+retained history and frozen controller probes. At that point the world had run about 6.7
+continuous days. The record was recovered from session history on November 18; local data is
+in `frontend/harness/artifacts/live-review-20261031/`.
+
+- **Population and replacement:** 41,602 cells at tick 2,974,228. Population rose from about
+  25,000 over the broadly sampled period, and from 40,072 to 41,548 between the two checkpoints.
+  One 50-model-second interval had 288 divisions and 259 deaths, with net positive growth.
+  Living generations spanned about 918–1,715.
+- **Bodies:** transporter share of living biomass rose from 9.64% in the founders to 19.93%.
+  Motor share fell from 4.82% to 1.59% and storage from 4.82% to 1.91%. About 74% of cells
+  funded one enzyme program, against four in the founders, and 45% had no motor allocation.
+- **Chemistry:** 99.5% of accepted reaction traffic used transformations that flip the same
+  identity bit, retargeted across substrates: 0↔128 54.5%, 10↔138 13.7%, 12↔140 11.9%,
+  8↔136 10.6%, 14↔142 4.6% and 11↔139 2.2%. In 99.97% of living cells' lifetime records,
+  both members of a reciprocal pair were consumed substantially. That is intracellular cycling
+  powered by external work, not a community food chain. At least 73.4% of recent imports were
+  identities other than 0 and 136.
+- **Limiting account:** in one interval, cells captured 148,317 units of positive reaction
+  work, spent 94,246 on operation and only 15.5 on uphill reactions, and 54,442 overflowed.
+  Median energy fill was 99.5%. Of 5,439 cells at division size, 5,429 lacked the free
+  material to divide. Material, not energy, limited reproduction.
+- **Controllers:** of 255 frozen controllers, removing slow strategic context changed an
+  actuator effort by more than 0.01 in 247, crowding readings in 243, energy reading in 234,
+  recurrent state in 231, received messages in 83 and activity reinforcement in 17. Among 88
+  cells with pending messages, removing content affected 82 and removing direction affected 73.
+  That is content-dependent behavior, not shown useful meaning or repaid cost.
+- **Movement:** median survivor displacement was 1.1 units and the largest 156.7, while
+  reservoirs moved less than 1.9. Fourteen linked cells or descendants changed between separated
+  reservoir neighborhoods, and one family moved about 105 units with two living daughters near
+  the destination. Arrival is established. Reproduction after arrival and persistent founding
+  are not.
+- **Unreturned features:** about 0.14% of emitted optical work was recaptured, and no overhead
+  cover was retained.
+
+This is the longest-lived and largest populated world on record under the current laws. It was
+replaced deliberately, not by extinction, so its long-run fate is unknown. Its checkpoints are
+physical v57 and stay local. V59 cannot load them because formats are not migrated, so a
+comparison would need the v57 build at `c4dc270`.
+
+### Founder circuit configuration and trials
 
 The user requested removing identities 0 and 128 completely from initial material, with
 different reservoirs and founder enzymes. V58 coordinates founder recognition, exact actions,

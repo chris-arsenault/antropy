@@ -65,6 +65,16 @@ pub struct Conversions {
     products: Arc<ProductPool>,
 }
 impl Conversions {
+    /// Diagnostic lesion: retain binding/occupancy and work definitions, disable only
+    /// catalytic requests on the declared inputs. Call on privately cloned operators.
+    pub fn disable_substrates(&mut self, excluded: &[bool; 256]) {
+        for (i, row) in self.metadata.iter().enumerate() {
+            if excluded[row.substrate] {
+                self.batches[i / 2].catalytic[i % 2] = 0.;
+            }
+        }
+    }
+
     pub(super) fn new(rows: Vec<CompiledRow>, products: Arc<ProductPool>) -> Self {
         let mut out = Self {
             products,
