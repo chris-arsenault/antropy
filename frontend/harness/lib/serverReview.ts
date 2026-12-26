@@ -7,7 +7,7 @@ import { downloadEvidence } from "./serverReviewDownload";
 const MIB = 1024 * 1024;
 // The established operator listener is LAN-only HTTP; callers may supply HTTPS.
 // eslint-disable-next-line sonarjs/no-clear-text-protocols
-const DEFAULT_SERVER = "http://192.168.66.3:8095";
+export const DEFAULT_SERVER = "http://192.168.66.3:8095";
 interface StoredCheckpoint {
   id: string;
   compatible: boolean;

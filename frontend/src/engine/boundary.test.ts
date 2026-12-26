@@ -36,7 +36,7 @@ it("starts the larger default world at mesh 2 and advances with valid accounts",
     expect(config.landscapeRegionSpacing).toBeCloseTo(Math.sqrt((720 * 540) / 35));
     expect(config.terrain.featureWavelength).toBe(36);
     expect(config.sourceRadius).toBe(3);
-    expect(config.sourceRate).toBe(0.1);
+    expect(config.sourceRate).toBeCloseTo(0.1, 12);
     expect(config.sourceLifetime).toBe(1200);
     expect(config.mortalityRecovery).toBe(true);
     expect(config.radialFounders).toBe(false);

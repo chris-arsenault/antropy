@@ -2,6 +2,7 @@ import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { RemoteConnection } from "../src/engine/remoteConnection";
 import { RemoteScene, type RemoteFrame } from "../src/engine/remoteFrame";
+import { DEFAULT_SERVER } from "./lib/serverReview";
 
 // Registered all-off operating observation: one spectator, two hours, 128 MiB local cap.
 const output = resolve(process.argv[2]);
@@ -17,7 +18,7 @@ let bytes = 0;
 let finished = false;
 let connected = false;
 const connection = new RemoteConnection(
-  "ws://192.168.66.3:8095/stream",
+  `${DEFAULT_SERVER.replace(/^http/, "ws")}/stream`,
   receive,
   (value) => {
     if (value) connected = true;

@@ -58,7 +58,7 @@ it("uploads borrowed WASM views and keeps field uploads independent from camera 
     buffer = view.cells.buffer,
     expectedMatter = view.field[0];
   renderer.draw(world, [24, 24], options, true);
-  expect(g.uploads.length).toBe(4);
+  expect(g.uploads).toHaveLength(4);
   expect(g.uploads.every((v) => v.buffer === buffer)).toBe(true);
   expect(g.uploads[3].byteOffset).toBe(view.cells.byteOffset);
   expect([view.nx, view.ny]).toEqual([12, 12]);
