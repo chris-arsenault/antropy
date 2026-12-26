@@ -81,8 +81,8 @@ fn source_budget(w: &World) -> Value {
     );
     json!({"meanBatchLifetime":lifetime,"meanGap":c.source_gap,
         "activeFraction":lifetime/(lifetime+c.source_gap),"meanReleaseRate":release,
-        "noConsumerMeanFieldMaterial":(c.washout>0.).then(||release/c.washout),
-        "noConsumerMeanConcentration":(c.washout>0.).then(||release/c.washout/c.width/c.height),
+        "noConsumerMeanFieldMaterial":(c.washout>0.).then_some(release/c.washout),
+        "noConsumerMeanConcentration":(c.washout>0.).then_some(release/c.washout/c.width/c.height),
         "washoutHalfLife":(c.washout>0.).then(||2_f64.ln()/c.washout),"sites":sites,
         "uniformMeanConcentrations":mean_local.to_vec(),
         "hypotheticalUniformMeanBudget":(c.washout>0.).then_some(uniform)})
