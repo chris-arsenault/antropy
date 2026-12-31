@@ -8,5 +8,6 @@ rust_dir: engine
 rust_artifacts:
   binaries:
     - { bin: biotropy-server, image: . }
-truenas: true
+nas_k3s: true
+nas_k3s_images: true
 typescript_dir: frontend
